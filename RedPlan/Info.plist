@@ -4,7 +4,7 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>com.steveee2000.redplan.refresh</string>
+		<string>com.wasystem.redplan.refresh</string>
 	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>vi</string>
@@ -26,6 +26,8 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>Copyright © 2026 WASystem. All rights reserved.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>RedPlan cần quyền truy cập Lịch để đồng bộ kế hoạch công việc và tự động đưa lịch xem bóng đá Manchester United vào Lịch iPhone của bạn.</string>
 	<key>NSCalendarsUsageDescription</key>

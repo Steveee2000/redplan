@@ -7,7 +7,7 @@ struct RedPlanApp: App {
     @StateObject private var viewModel = RedPlanViewModel.shared
     @Environment(\.scenePhase) private var scenePhase
 
-    static let backgroundRefreshID = "com.steveee2000.redplan.refresh"
+    static let backgroundRefreshID = "com.wasystem.redplan.refresh"
 
     init() {
         Self.registerBackgroundRefresh()
@@ -44,7 +44,7 @@ struct RedPlanApp: App {
                 .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
             Text("RedPlan chỉ hỗ trợ trên iPhone")
                 .font(.title2.bold())
-            Text("Ứng dụng lập kế hoạch và cập nhật lịch thi đấu Manchester United này được thiết kế độc quyền cho iPhone.")
+            Text("Ứng dụng lập kế hoạch và cập nhật lịch thi đấu Manchester United này được thiết kế độc quyền cho iPhone bởi WASystem.")
                 .font(.body)
                 .foregroundColor(.secondary)
                 .multilineTextAlignment(.center)

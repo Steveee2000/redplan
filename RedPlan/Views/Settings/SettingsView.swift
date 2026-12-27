@@ -40,6 +40,9 @@ public struct SettingsView: View {
                             Text("Phiên bản 1.0 • Dành riêng cho iPhone")
                                 .font(.caption)
                                 .foregroundColor(.secondary)
+                            Text("Nhà sáng tạo: WASystem")
+                                .font(.system(size: 12, weight: .semibold))
+                                .foregroundColor(.primary)
                             Label("Chỉ đội Nam MU (Đã loại giải nữ)", systemImage: "checkmark.seal.fill")
                                 .font(.system(size: 11, weight: .bold))
                                 .foregroundColor(RedPlanTheme.redPrimary)
@@ -179,6 +182,29 @@ public struct SettingsView: View {
                         }
                     }
                     .tint(RedPlanTheme.redPrimary)
+                }
+
+                // About / Creator
+                Section("Thông tin ứng dụng") {
+                    HStack {
+                        Text("Nhà sáng tạo")
+                        Spacer()
+                        Text("WASystem")
+                            .fontWeight(.bold)
+                            .foregroundColor(RedPlanTheme.redPrimary)
+                    }
+                    HStack {
+                        Text("Nền tảng")
+                        Spacer()
+                        Text("iPhone (iOS 16+)")
+                            .foregroundColor(.secondary)
+                    }
+                    HStack {
+                        Text("Bản quyền")
+                        Spacer()
+                        Text("© 2026 WASystem")
+                            .foregroundColor(.secondary)
+                    }
                 }
             }
             .navigationTitle("Cài đặt")

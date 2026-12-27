@@ -1,5 +1,7 @@
 # RedPlan — Lập Kế Hoạch & Lịch Đá Manchester United (Dành Riêng Cho iPhone)
 
+> **Nhà sáng tạo:** **WASystem**
+
 **RedPlan** là ứng dụng lập kế hoạch và quản lý công việc theo thời gian **chỉ hoạt động trên iPhone** (iOS 16+), tích hợp lịch thông minh và lịch thi đấu trực tiếp của **đội nam Manchester United ở tất cả các giải đấu (loại trừ hoàn toàn giải nữ)**.
 
 ---
