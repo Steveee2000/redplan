@@ -1,0 +1,21 @@
+# Xcode & macOS
+.DS_Store
+DerivedData/
+build/
+dist-ipa/
+*.ipa
+*.xcarchive
+*.xcuserstate
+xcuserdata/
+*.moved-aside
+*.hmap
+*.xccheckout
+*.xcscmblueprint
+
+# Swift build artifacts
+.build/
+.swiftpm/
+*.exe
+*.lib
+*.exp
+*.pdb

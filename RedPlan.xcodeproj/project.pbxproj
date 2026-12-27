@@ -1,0 +1,408 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C00000000000000000000001 /* RedPlanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000001 /* RedPlanApp.swift */; };
+		C00000000000000000000002 /* MatchModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000002 /* MatchModels.swift */; };
+		C00000000000000000000003 /* PlanTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000003 /* PlanTask.swift */; };
+		C00000000000000000000004 /* ScheduleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000004 /* ScheduleModels.swift */; };
+		C00000000000000000000005 /* MatchFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000005 /* MatchFilter.swift */; };
+		C00000000000000000000006 /* ESPNParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000006 /* ESPNParser.swift */; };
+		C00000000000000000000007 /* ScheduleConflictEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000007 /* ScheduleConflictEngine.swift */; };
+		C00000000000000000000008 /* FootballAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000008 /* FootballAPIService.swift */; };
+		C00000000000000000000009 /* PersistenceStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000009 /* PersistenceStore.swift */; };
+		C00000000000000000000010 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000010 /* NotificationManager.swift */; };
+		C00000000000000000000011 /* CalendarSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000011 /* CalendarSyncManager.swift */; };
+		C00000000000000000000012 /* RedPlanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000012 /* RedPlanViewModel.swift */; };
+		C00000000000000000000013 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000013 /* RootTabView.swift */; };
+		C00000000000000000000014 /* RedPlanTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000014 /* RedPlanTheme.swift */; };
+		C00000000000000000000015 /* TimelineRowViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000015 /* TimelineRowViews.swift */; };
+		C00000000000000000000016 /* TaskEditorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000016 /* TaskEditorSheet.swift */; };
+		C00000000000000000000017 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000017 /* TodayView.swift */; };
+		C00000000000000000000018 /* CalendarTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000018 /* CalendarTabView.swift */; };
+		C00000000000000000000019 /* MatchesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000019 /* MatchesView.swift */; };
+		C00000000000000000000020 /* MatchDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000020 /* MatchDetailSheet.swift */; };
+		C00000000000000000000021 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000021 /* SettingsView.swift */; };
+		C00000000000000000000022 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000022 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A00000000000000000000020 /* RedPlan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RedPlan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B00000000000000000000001 /* RedPlanApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RedPlanApp.swift; sourceTree = "<group>"; };
+		B00000000000000000000002 /* MatchModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchModels.swift; sourceTree = "<group>"; };
+		B00000000000000000000003 /* PlanTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanTask.swift; sourceTree = "<group>"; };
+		B00000000000000000000004 /* ScheduleModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleModels.swift; sourceTree = "<group>"; };
+		B00000000000000000000005 /* MatchFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchFilter.swift; sourceTree = "<group>"; };
+		B00000000000000000000006 /* ESPNParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ESPNParser.swift; sourceTree = "<group>"; };
+		B00000000000000000000007 /* ScheduleConflictEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleConflictEngine.swift; sourceTree = "<group>"; };
+		B00000000000000000000008 /* FootballAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FootballAPIService.swift; sourceTree = "<group>"; };
+		B00000000000000000000009 /* PersistenceStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceStore.swift; sourceTree = "<group>"; };
+		B00000000000000000000010 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		B00000000000000000000011 /* CalendarSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSyncManager.swift; sourceTree = "<group>"; };
+		B00000000000000000000012 /* RedPlanViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RedPlanViewModel.swift; sourceTree = "<group>"; };
+		B00000000000000000000013 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		B00000000000000000000014 /* RedPlanTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RedPlanTheme.swift; sourceTree = "<group>"; };
+		B00000000000000000000015 /* TimelineRowViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineRowViews.swift; sourceTree = "<group>"; };
+		B00000000000000000000016 /* TaskEditorSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskEditorSheet.swift; sourceTree = "<group>"; };
+		B00000000000000000000017 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		B00000000000000000000018 /* CalendarTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarTabView.swift; sourceTree = "<group>"; };
+		B00000000000000000000019 /* MatchesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchesView.swift; sourceTree = "<group>"; };
+		B00000000000000000000020 /* MatchDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchDetailSheet.swift; sourceTree = "<group>"; };
+		B00000000000000000000021 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B00000000000000000000022 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B00000000000000000000023 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A00000000000000000000015 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A00000000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000006 /* RedPlan */,
+				A00000000000000000000007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A00000000000000000000006 /* RedPlan */ = {
+			isa = PBXGroup;
+			children = (
+				D00000000000000000000001 /* App */,
+				D00000000000000000000002 /* Models */,
+				D00000000000000000000003 /* Services */,
+				D00000000000000000000004 /* ViewModels */,
+				D00000000000000000000005 /* Views */,
+				B00000000000000000000022 /* Assets.xcassets */,
+				B00000000000000000000023 /* Info.plist */,
+			);
+			path = RedPlan;
+			sourceTree = "<group>";
+		};
+		A00000000000000000000007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A00000000000000000000020 /* RedPlan.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000001 /* RedPlanApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000002 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000002 /* MatchModels.swift */,
+				B00000000000000000000003 /* PlanTask.swift */,
+				B00000000000000000000004 /* ScheduleModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000003 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000005 /* MatchFilter.swift */,
+				B00000000000000000000006 /* ESPNParser.swift */,
+				B00000000000000000000007 /* ScheduleConflictEngine.swift */,
+				B00000000000000000000008 /* FootballAPIService.swift */,
+				B00000000000000000000009 /* PersistenceStore.swift */,
+				B00000000000000000000010 /* NotificationManager.swift */,
+				B00000000000000000000011 /* CalendarSyncManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000004 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000012 /* RedPlanViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000013 /* RootTabView.swift */,
+				D00000000000000000000006 /* Components */,
+				D00000000000000000000007 /* Today */,
+				D00000000000000000000008 /* Calendar */,
+				D00000000000000000000009 /* Matches */,
+				D00000000000000000000010 /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000006 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000014 /* RedPlanTheme.swift */,
+				B00000000000000000000015 /* TimelineRowViews.swift */,
+				B00000000000000000000016 /* TaskEditorSheet.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000007 /* Today */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000017 /* TodayView.swift */,
+			);
+			path = Today;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000008 /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000018 /* CalendarTabView.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000009 /* Matches */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000019 /* MatchesView.swift */,
+				B00000000000000000000020 /* MatchDetailSheet.swift */,
+			);
+			path = Matches;
+			sourceTree = "<group>";
+		};
+		D00000000000000000000010 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000021 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A00000000000000000000010 /* RedPlan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A00000000000000000000011 /* Build configuration list for PBXNativeTarget "RedPlan" */;
+			buildPhases = (
+				A00000000000000000000014 /* Sources */,
+				A00000000000000000000015 /* Frameworks */,
+				A00000000000000000000016 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RedPlan;
+			productName = RedPlan;
+			productReference = A00000000000000000000020 /* RedPlan.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A00000000000000000000010 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = A00000000000000000000002 /* Build configuration list for PBXProject "RedPlan" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = vi;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				vi,
+				Base,
+			);
+			mainGroup = A00000000000000000000005;
+			productRefGroup = A00000000000000000000007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A00000000000000000000010 /* RedPlan */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A00000000000000000000016 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C00000000000000000000022 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A00000000000000000000014 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C00000000000000000000001 /* RedPlanApp.swift in Sources */,
+				C00000000000000000000002 /* MatchModels.swift in Sources */,
+				C00000000000000000000003 /* PlanTask.swift in Sources */,
+				C00000000000000000000004 /* ScheduleModels.swift in Sources */,
+				C00000000000000000000005 /* MatchFilter.swift in Sources */,
+				C00000000000000000000006 /* ESPNParser.swift in Sources */,
+				C00000000000000000000007 /* ScheduleConflictEngine.swift in Sources */,
+				C00000000000000000000008 /* FootballAPIService.swift in Sources */,
+				C00000000000000000000009 /* PersistenceStore.swift in Sources */,
+				C00000000000000000000010 /* NotificationManager.swift in Sources */,
+				C00000000000000000000011 /* CalendarSyncManager.swift in Sources */,
+				C00000000000000000000012 /* RedPlanViewModel.swift in Sources */,
+				C00000000000000000000013 /* RootTabView.swift in Sources */,
+				C00000000000000000000014 /* RedPlanTheme.swift in Sources */,
+				C00000000000000000000015 /* TimelineRowViews.swift in Sources */,
+				C00000000000000000000016 /* TaskEditorSheet.swift in Sources */,
+				C00000000000000000000017 /* TodayView.swift in Sources */,
+				C00000000000000000000018 /* CalendarTabView.swift in Sources */,
+				C00000000000000000000019 /* MatchesView.swift in Sources */,
+				C00000000000000000000020 /* MatchDetailSheet.swift in Sources */,
+				C00000000000000000000021 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A00000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A00000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A00000000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RedPlan/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.steveee2000.redplan;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A00000000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = RedPlan/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.steveee2000.redplan;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A00000000000000000000002 /* Build configuration list for PBXProject "RedPlan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000003 /* Debug */,
+				A00000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A00000000000000000000011 /* Build configuration list for PBXNativeTarget "RedPlan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A00000000000000000000012 /* Debug */,
+				A00000000000000000000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A00000000000000000000001 /* Project object */;
+}

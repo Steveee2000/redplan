@@ -1,0 +1,89 @@
+name: Build RedPlan iPhone IPA (Unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-ipa:
+    name: Test & Build Unsigned RedPlan.ipa
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select latest stable Xcode
+        run: |
+          LATEST_XCODE=$(ls -d /Applications/Xcode*.app 2>/dev/null | grep -vi beta | sort -V | tail -n 1 || true)
+          if [ -n "$LATEST_XCODE" ]; then
+            echo "Selecting: $LATEST_XCODE"
+            sudo xcode-select -s "$LATEST_XCODE/Contents/Developer"
+          fi
+          xcodebuild -version
+
+      - name: Run RedPlan Core Swift Unit Tests
+        run: |
+          swiftc \
+            RedPlan/Models/MatchModels.swift \
+            RedPlan/Models/PlanTask.swift \
+            RedPlan/Models/ScheduleModels.swift \
+            RedPlan/Services/MatchFilter.swift \
+            RedPlan/Services/ESPNParser.swift \
+            RedPlan/Services/ScheduleConflictEngine.swift \
+            Tests/RedPlanCoreTests.swift \
+            -o "${{ runner.temp }}/RedPlanCoreTests"
+          "${{ runner.temp }}/RedPlanCoreTests"
+
+      - name: Build Unsigned Release RedPlan.app (iPhone arm64)
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project RedPlan.xcodeproj \
+            -scheme RedPlan \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            DEVELOPMENT_TEAM="" \
+            EXPANDED_CODE_SIGN_IDENTITY="" \
+            BUILD_DIR="${{ runner.temp }}/build" \
+            build
+
+      - name: Package RedPlan.ipa for Sideloadly / AltStore / SideStore / TrollStore
+        run: |
+          set -euo pipefail
+          APP_PATH="${{ runner.temp }}/build/Release-iphoneos/RedPlan.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "::error::RedPlan.app not found at $APP_PATH"
+            exit 1
+          fi
+          rm -rf dist-ipa RedPlan.ipa
+          mkdir -p dist-ipa/Payload
+          cp -R "$APP_PATH" dist-ipa/Payload/
+          rm -rf dist-ipa/Payload/RedPlan.app/_CodeSignature
+          (cd dist-ipa && zip -qry ../RedPlan.ipa Payload)
+          ls -lh RedPlan.ipa
+
+      - name: Upload RedPlan IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RedPlan-iPhone-IPA
+          path: RedPlan.ipa
+          retention-days: 30
+
+      - name: Attach IPA to GitHub Release (on version tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: RedPlan.ipa
+          generate_release_notes: true
