@@ -21,6 +21,8 @@ public final class PersistenceStore {
     private var tasksURL: URL { appDirectory.appendingPathComponent("tasks.json") }
     private var matchesURL: URL { appDirectory.appendingPathComponent("matches_cache.json") }
     private var settingsURL: URL { appDirectory.appendingPathComponent("settings.json") }
+    private var standingsURL: URL { appDirectory.appendingPathComponent("standings_cache.json") }
+    private var squadURL: URL { appDirectory.appendingPathComponent("squad_cache.json") }
 
     private init() {
         let enc = JSONEncoder()
@@ -80,5 +82,35 @@ public final class PersistenceStore {
     public func saveSettings(_ settings: ScheduleSettings) {
         guard let data = try? encoder.encode(settings) else { return }
         try? data.write(to: settingsURL, options: [.atomic])
+    }
+
+    // MARK: - Standings & Squad Cache
+
+    public func loadCachedStandings() -> [String: LeagueStandingsTable] {
+        guard fileManager.fileExists(atPath: standingsURL.path),
+              let data = try? Data(contentsOf: standingsURL),
+              let dict = try? decoder.decode([String: LeagueStandingsTable].self, from: data) else {
+            return [:]
+        }
+        return dict
+    }
+
+    public func saveCachedStandings(_ tables: [String: LeagueStandingsTable]) {
+        guard let data = try? encoder.encode(tables) else { return }
+        try? data.write(to: standingsURL, options: [.atomic])
+    }
+
+    public func loadCachedSquad() -> [SquadPlayer] {
+        guard fileManager.fileExists(atPath: squadURL.path),
+              let data = try? Data(contentsOf: squadURL),
+              let squad = try? decoder.decode([SquadPlayer].self, from: data) else {
+            return []
+        }
+        return squad
+    }
+
+    public func saveCachedSquad(_ squad: [SquadPlayer]) {
+        guard let data = try? encoder.encode(squad) else { return }
+        try? data.write(to: squadURL, options: [.atomic])
     }
 }

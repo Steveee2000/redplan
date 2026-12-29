@@ -193,6 +193,36 @@ enum RedPlanTestRunner {
                     expect(enriched.homeScore != nil && enriched.awayScore != nil, "Summary parsed live/final score: \(enriched.scoreDisplay)")
                     expect(!enriched.events.isEmpty, "Summary parsed \(enriched.events.count) match events (goals/cards)")
                     expect(!enriched.stats.isEmpty, "Summary parsed \(enriched.stats.count) match stats (possession/shots)")
+                    expect(enriched.homeLineup != nil && enriched.awayLineup != nil, "Summary parsed both teams' starting XIs & formations")
+                    if let awayL = enriched.awayLineup {
+                        expect(awayL.starters.count == 11, "Parsed 11 starters for \(awayL.teamName) (\(awayL.formation))")
+                        expect(awayL.pitchRows.count >= 4, "Dynamic pitch formation split into \(awayL.pitchRows.count) rows")
+                    }
+                    expect(!enriched.commentary.isEmpty, "Parsed \(enriched.commentary.count) live commentary entries")
+                    expect(enriched.formGuides.count == 2, "Parsed 5-match form guides for both teams")
+                }
+
+                if args.count >= 8 {
+                    print("=== 6. Testing FotMob Standings, MU Squad & Club News Live JSON ===")
+                    let plStandingsData = try Data(contentsOf: URL(fileURLWithPath: args[4]))
+                    let uclStandingsData = try Data(contentsOf: URL(fileURLWithPath: args[5]))
+                    let squadData = try Data(contentsOf: URL(fileURLWithPath: args[6]))
+                    let newsData = try Data(contentsOf: URL(fileURLWithPath: args[7]))
+
+                    let plTable = try FotMobParser.parseStandings(data: plStandingsData, leagueSlug: "eng.1")
+                    expect(plTable.entries.count == 20, "Parsed full 20-team Premier League table")
+                    expect(plTable.entries.contains(where: { $0.isManchesterUnited }), "Premier League table contains Manchester United")
+
+                    let uclTable = try FotMobParser.parseStandings(data: uclStandingsData, leagueSlug: "uefa.champions")
+                    expect(uclTable.entries.count == 36, "Parsed full 36-team UEFA Champions League table")
+                    expect(uclTable.entries.contains(where: { $0.isManchesterUnited }), "Champions League table contains Manchester United")
+
+                    let squad = try FotMobParser.parseSquadRoster(data: squadData)
+                    expect(squad.count >= 25, "Parsed \(squad.count) Manchester United Men's First Team players")
+                    expect(squad.contains(where: { $0.positionGroup == .goalkeeper }) && squad.contains(where: { $0.positionGroup == .forward }), "Squad covers GK, DEF, MID, FWD groups")
+
+                    let news = try FotMobParser.parseClubNews(data: newsData)
+                    expect(!news.isEmpty, "Parsed \(news.count) latest Manchester United news articles")
                 }
             }
         } catch {

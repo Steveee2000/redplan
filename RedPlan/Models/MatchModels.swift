@@ -167,6 +167,11 @@ public struct FootballMatch: Identifiable, Codable, Hashable, Sendable {
     public let venueCity: String
     public var events: [MatchEventItem]
     public var stats: [MatchStatItem]
+    public var homeLineup: TeamLineup?
+    public var awayLineup: TeamLineup?
+    public var commentary: [MatchCommentaryItem]
+    public var formGuides: [TeamFormGuide]
+    public var attendance: Int?
     public var lastUpdated: Date
 
     public init(
@@ -186,6 +191,11 @@ public struct FootballMatch: Identifiable, Codable, Hashable, Sendable {
         venueCity: String = "",
         events: [MatchEventItem] = [],
         stats: [MatchStatItem] = [],
+        homeLineup: TeamLineup? = nil,
+        awayLineup: TeamLineup? = nil,
+        commentary: [MatchCommentaryItem] = [],
+        formGuides: [TeamFormGuide] = [],
+        attendance: Int? = nil,
         lastUpdated: Date = Date()
     ) {
         self.id = id
@@ -204,6 +214,11 @@ public struct FootballMatch: Identifiable, Codable, Hashable, Sendable {
         self.venueCity = venueCity
         self.events = events
         self.stats = stats
+        self.homeLineup = homeLineup
+        self.awayLineup = awayLineup
+        self.commentary = commentary
+        self.formGuides = formGuides
+        self.attendance = attendance
         self.lastUpdated = lastUpdated
     }
 

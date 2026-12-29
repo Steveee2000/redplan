@@ -35,8 +35,10 @@ jobs:
             RedPlan/Models/MatchModels.swift \
             RedPlan/Models/PlanTask.swift \
             RedPlan/Models/ScheduleModels.swift \
+            RedPlan/Models/FotMobModels.swift \
             RedPlan/Services/MatchFilter.swift \
             RedPlan/Services/ESPNParser.swift \
+            RedPlan/Services/FotMobParser.swift \
             RedPlan/Services/ScheduleConflictEngine.swift \
             Tests/RedPlanCoreTests.swift \
             -o "${{ runner.temp }}/RedPlanCoreTests"

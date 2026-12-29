@@ -27,6 +27,14 @@ public final class RedPlanViewModel: ObservableObject {
     @Published public var errorMessage: String?
     @Published public var liveToastMessage: String?
 
+    // FotMob Hub State: Standings, MU Squad, Club News
+    @Published public var standingsTables: [String: LeagueStandingsTable] = [:]
+    @Published public var squadPlayers: [SquadPlayer] = []
+    @Published public var clubNews: [ClubNewsItem] = []
+    @Published public var isLoadingStandings: Bool = false
+    @Published public var isLoadingSquad: Bool = false
+    @Published public var isLoadingNews: Bool = false
+
     private let persistence = PersistenceStore.shared
     private let api = FootballAPIService.shared
     private let notifications = NotificationManager.shared
@@ -38,6 +46,8 @@ public final class RedPlanViewModel: ObservableObject {
     public init() {
         self.settings = persistence.loadSettings()
         self.matches = persistence.loadCachedMatches()
+        self.standingsTables = persistence.loadCachedStandings()
+        self.squadPlayers = persistence.loadCachedSquad()
 
         if let savedTasks = persistence.loadTasks() {
             self.tasks = savedTasks
@@ -59,6 +69,8 @@ public final class RedPlanViewModel: ObservableObject {
         Task {
             await notifications.requestPermission()
             await refreshMatchesFromNetwork(force: true)
+            await loadStandings(for: StandingLeague.premierLeague.rawValue, force: false)
+            await loadSquad(force: false)
             startLivePollingLoop()
         }
     }
@@ -261,6 +273,40 @@ public final class RedPlanViewModel: ObservableObject {
     public func performBackgroundRefresh() async -> Bool {
         await refreshMatchesFromNetwork(force: true)
         return errorMessage == nil
+    }
+
+    // MARK: - FotMob Hub Loaders (Standings, Squad, News)
+
+    public func loadStandings(for leagueSlug: String, force: Bool = false) async {
+        if !force, let cached = standingsTables[leagueSlug], !cached.entries.isEmpty,
+           Date().timeIntervalSince(cached.lastUpdated) < 600 {
+            return
+        }
+        isLoadingStandings = true
+        defer { isLoadingStandings = false }
+        if let table = try? await api.fetchStandings(for: leagueSlug), !table.entries.isEmpty {
+            standingsTables[leagueSlug] = table
+            persistence.saveCachedStandings(standingsTables)
+        }
+    }
+
+    public func loadSquad(force: Bool = false) async {
+        if !force && !squadPlayers.isEmpty { return }
+        isLoadingSquad = true
+        defer { isLoadingSquad = false }
+        if let roster = try? await api.fetchManUtdSquad(), !roster.isEmpty {
+            squadPlayers = roster
+            persistence.saveCachedSquad(roster)
+        }
+    }
+
+    public func loadClubNews(force: Bool = false) async {
+        if !force && !clubNews.isEmpty { return }
+        isLoadingNews = true
+        defer { isLoadingNews = false }
+        if let articles = try? await api.fetchManUtdNews() {
+            clubNews = articles
+        }
     }
 
     // MARK: - Task Management & Auto Conflict Avoidance
@@ -482,7 +528,63 @@ public final class RedPlanViewModel: ObservableObject {
                 MatchStatItem(id: "shots", label: "Tổng cú sút", homeValue: "9", awayValue: "6"),
                 MatchStatItem(id: "sot", label: "Sút trúng đích", homeValue: "4", awayValue: "2"),
                 MatchStatItem(id: "cor", label: "Phạt góc", homeValue: "5", awayValue: "3")
-            ]
+            ],
+            homeLineup: TeamLineup(
+                id: "360",
+                teamName: "Manchester United",
+                isHome: true,
+                isManUtd: true,
+                formation: "4-2-3-1",
+                starters: [
+                    MatchLineupPlayer(id: "dm1", name: "Senne Lammens", shortName: "Lammens", jersey: "1", positionAbbr: "GK", starter: true, formationPlace: 1, saves: 3, rating: 7.2),
+                    MatchLineupPlayer(id: "dm2", name: "Noussair Mazraoui", shortName: "Mazraoui", jersey: "3", positionAbbr: "RB", starter: true, formationPlace: 2, rating: 6.9),
+                    MatchLineupPlayer(id: "dm3", name: "Matthijs de Ligt", shortName: "de Ligt", jersey: "4", positionAbbr: "CB", starter: true, formationPlace: 5, rating: 7.1),
+                    MatchLineupPlayer(id: "dm4", name: "Lisandro Martínez", shortName: "Martínez", jersey: "6", positionAbbr: "CB", starter: true, formationPlace: 6, yellowCards: 1, rating: 6.8),
+                    MatchLineupPlayer(id: "dm5", name: "Diogo Dalot", shortName: "Dalot", jersey: "2", positionAbbr: "LB", starter: true, formationPlace: 3, rating: 7.0),
+                    MatchLineupPlayer(id: "dm6", name: "Kobbie Mainoo", shortName: "Mainoo", jersey: "37", positionAbbr: "CM", starter: true, formationPlace: 4, rating: 7.4),
+                    MatchLineupPlayer(id: "dm7", name: "Manuel Ugarte", shortName: "Ugarte", jersey: "25", positionAbbr: "CDM", starter: true, formationPlace: 8, rating: 7.0),
+                    MatchLineupPlayer(id: "dm8", name: "Amad Diallo", shortName: "Amad", jersey: "16", positionAbbr: "RW", starter: true, formationPlace: 7, assists: 1, shotsOnTarget: 1, rating: 7.8),
+                    MatchLineupPlayer(id: "dm9", name: "Bruno Fernandes", shortName: "Fernandes", jersey: "8", positionAbbr: "CAM", starter: true, formationPlace: 10, goals: 1, shots: 3, shotsOnTarget: 2, rating: 8.4),
+                    MatchLineupPlayer(id: "dm10", name: "Marcus Rashford", shortName: "Rashford", jersey: "10", positionAbbr: "LW", starter: true, formationPlace: 11, shots: 2, shotsOnTarget: 1, rating: 7.2),
+                    MatchLineupPlayer(id: "dm11", name: "Rasmus Højlund", shortName: "Højlund", jersey: "9", positionAbbr: "ST", starter: true, formationPlace: 9, shots: 2, rating: 7.0)
+                ],
+                substitutes: [
+                    MatchLineupPlayer(id: "dms1", name: "Mason Mount", shortName: "Mount", jersey: "7", positionAbbr: "SUB", starter: false, formationPlace: 0),
+                    MatchLineupPlayer(id: "dms2", name: "Luke Shaw", shortName: "Shaw", jersey: "23", positionAbbr: "SUB", starter: false, formationPlace: 0),
+                    MatchLineupPlayer(id: "dms3", name: "Harry Maguire", shortName: "Maguire", jersey: "5", positionAbbr: "SUB", starter: false, formationPlace: 0)
+                ]
+            ),
+            awayLineup: TeamLineup(
+                id: "364",
+                teamName: "Liverpool",
+                isHome: false,
+                isManUtd: false,
+                formation: "4-3-3",
+                starters: [
+                    MatchLineupPlayer(id: "dl1", name: "Alisson Becker", shortName: "Alisson", jersey: "1", positionAbbr: "GK", starter: true, formationPlace: 1, saves: 2, rating: 6.9),
+                    MatchLineupPlayer(id: "dl2", name: "Conor Bradley", shortName: "Bradley", jersey: "84", positionAbbr: "RB", starter: true, formationPlace: 2, rating: 6.6),
+                    MatchLineupPlayer(id: "dl3", name: "Ibrahima Konaté", shortName: "Konaté", jersey: "5", positionAbbr: "CB", starter: true, formationPlace: 5, rating: 6.8),
+                    MatchLineupPlayer(id: "dl4", name: "Virgil van Dijk", shortName: "van Dijk", jersey: "4", positionAbbr: "CB", starter: true, formationPlace: 6, rating: 7.1),
+                    MatchLineupPlayer(id: "dl5", name: "Andy Robertson", shortName: "Robertson", jersey: "26", positionAbbr: "LB", starter: true, formationPlace: 3, rating: 6.7),
+                    MatchLineupPlayer(id: "dl6", name: "Ryan Gravenberch", shortName: "Gravenberch", jersey: "38", positionAbbr: "CM", starter: true, formationPlace: 4, rating: 6.9),
+                    MatchLineupPlayer(id: "dl7", name: "Alexis Mac Allister", shortName: "Mac Allister", jersey: "10", positionAbbr: "CM", starter: true, formationPlace: 8, rating: 7.0),
+                    MatchLineupPlayer(id: "dl8", name: "Dominik Szoboszlai", shortName: "Szoboszlai", jersey: "8", positionAbbr: "CM", starter: true, formationPlace: 10, rating: 6.8),
+                    MatchLineupPlayer(id: "dl9", name: "Mohamed Salah", shortName: "Salah", jersey: "11", positionAbbr: "RW", starter: true, formationPlace: 7, goals: 1, shots: 3, shotsOnTarget: 2, rating: 7.9),
+                    MatchLineupPlayer(id: "dl10", name: "Cody Gakpo", shortName: "Gakpo", jersey: "18", positionAbbr: "ST", starter: true, formationPlace: 9, rating: 6.7),
+                    MatchLineupPlayer(id: "dl11", name: "Luis Díaz", shortName: "Díaz", jersey: "7", positionAbbr: "LW", starter: true, formationPlace: 11, rating: 6.8)
+                ],
+                substitutes: [
+                    MatchLineupPlayer(id: "dls1", name: "Curtis Jones", shortName: "Jones", jersey: "17", positionAbbr: "SUB", starter: false, formationPlace: 0),
+                    MatchLineupPlayer(id: "dls2", name: "Diogo Jota", shortName: "Jota", jersey: "20", positionAbbr: "SUB", starter: false, formationPlace: 0)
+                ]
+            ),
+            commentary: [
+                MatchCommentaryItem(id: "dc1", minute: "38'", text: "Manchester United đang dâng cao ép sân tại Old Trafford!", isHighlight: false),
+                MatchCommentaryItem(id: "dc2", minute: "29'", text: "BÀN THẮNG! Mohamed Salah gỡ hòa 1-1 cho Liverpool sau pha cứa lòng chân trái.", isHighlight: true),
+                MatchCommentaryItem(id: "dc3", minute: "14'", text: "VÀOOO!! Bruno Fernandes sút tung lưới Liverpool sau đường kiến tạo tinh tế của Amad Diallo!", isHighlight: true),
+                MatchCommentaryItem(id: "dc4", minute: "1'", text: "Hiệp 1 bắt đầu tại Nhà hát của những Giấc mơ!", isHighlight: false)
+            ],
+            attendance: 74310
         )
     }
 

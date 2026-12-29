@@ -31,6 +31,14 @@
    - Tự động cập nhật tỷ số, phút thi đấu, cầu thủ ghi bàn, thẻ phạt và thống kê trận đấu theo thời gian thực (chu kỳ 15–60 giây khi trận đang diễn ra) + bắn thông báo ngay khi có **bàn thắng**, **nghỉ giữa hiệp** hoặc **hết giờ**.
    - Tích hợp sẵn **Chế độ mô phỏng trận trực tiếp** trong mục *Cài đặt* để bạn có thể kiểm thử thông báo bàn thắng & cập nhật tỷ số real-time bất cứ lúc nào.
 
+6. **Trải nghiệm bóng đá đầy đủ như FotMob**
+   - **Sân cỏ 2D & Đội hình ra sân (`FootballPitchView`)**: Sơ đồ chiến thuật trực quan của cả 2 đội (`4-2-3-1`, `4-3-3`, `3-4-2-1`...), chấm điểm từng cầu thủ, biểu tượng bàn thắng/thẻ phạt/thay người, danh sách dự bị và bảng thống kê chi tiết khi chạm vào từng cầu thủ.
+   - **Match Center 5 tab**: *Tổng quan* (phong độ 5 trận gần nhất + diễn biến chính), *Đội hình*, *Thống kê chuyên sâu*, *Tường thuật trực tiếp từng phút*, và *Bảng xếp hạng* ngay trong trận đấu.
+   - **Tab BXH & CLB MU**:
+     - **Bảng xếp hạng trực tiếp**: Ngoại hạng Anh (20 đội), UEFA Champions League (36 đội), UEFA Europa League, UEFA Conference League kèm màu phân vùng Cúp Châu Âu / xuống hạng và làm nổi bật Manchester United.
+     - **Đội hình MU mùa giải**: Toàn bộ danh sách đội 1 nam chia theo Thủ môn / Hậu vệ / Tiền vệ / Tiền đạo, Top Vua phá lưới / Kiến tạo / Ra sân và hồ sơ thống kê từng cầu thủ.
+     - **Tin tức MU**: Cập nhật bản tin mới nhất về Manchester United kèm ảnh nổi bật.
+
 ---
 
 ## Cấu trúc dự án

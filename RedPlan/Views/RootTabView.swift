@@ -43,11 +43,17 @@ public struct RootTabView: View {
                     .badge(liveMatchBadge)
                     .tag(2)
 
+                ClubHubView(viewModel: viewModel)
+                    .tabItem {
+                        Label("BXH & MU", systemImage: "trophy.fill")
+                    }
+                    .tag(3)
+
                 SettingsView(viewModel: viewModel)
                     .tabItem {
                         Label("Cài đặt", systemImage: "slider.horizontal.3")
                     }
-                    .tag(3)
+                    .tag(4)
             }
             .tint(RedPlanTheme.redPrimary)
 

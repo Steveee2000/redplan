@@ -484,7 +484,12 @@ public enum ESPNParser {
                 ("possessionPct", "Kiểm soát bóng", "%"),
                 ("totalShots", "Tổng cú sút", ""),
                 ("shotsOnTarget", "Sút trúng đích", ""),
+                ("accuratePasses", "Chuyền chính xác", ""),
+                ("totalPasses", "Tổng đường chuyền", ""),
                 ("wonCorners", "Phạt góc", ""),
+                ("offsides", "Việt vị", ""),
+                ("totalTackles", "Tắc bóng", ""),
+                ("interceptions", "Đánh chặn", ""),
                 ("foulsCommitted", "Phạm lỗi", ""),
                 ("yellowCards", "Thẻ vàng", ""),
                 ("redCards", "Thẻ đỏ", ""),
@@ -507,7 +512,8 @@ public enum ESPNParser {
             }
         }
 
-        return updated
+        // Bổ sung đội hình ra sân, tường thuật trực tiếp, phong độ 5 trận & khán giả chuẩn FotMob
+        return FotMobParser.applySummaryExtras(data: data, onto: updated)
     }
 
     // MARK: - Parse TheSportsDB Fallback

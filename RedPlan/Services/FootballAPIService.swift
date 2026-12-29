@@ -64,6 +64,38 @@ public final class FootballAPIService: @unchecked Sendable {
         return try ESPNParser.applySummary(data: data, onto: match)
     }
 
+    // MARK: - FotMob Features: Standings, MU Squad & Club News
+
+    /// Tải bảng xếp hạng của một giải đấu nam (eng.1, uefa.champions, uefa.europa, uefa.europa.conf).
+    public func fetchStandings(for leagueSlug: String) async throws -> LeagueStandingsTable {
+        guard !MatchFilter.isExcludedWomensOrYouthMatch(leagueSlug: leagueSlug, leagueName: leagueSlug) else {
+            return LeagueStandingsTable(leagueSlug: leagueSlug, leagueName: "", entries: [])
+        }
+        guard let url = URL(string: "https://site.web.api.espn.com/apis/v2/sports/soccer/\(leagueSlug)/standings") else {
+            throw URLError(.badURL)
+        }
+        let data = try await get(url: url)
+        return try FotMobParser.parseStandings(data: data, leagueSlug: leagueSlug)
+    }
+
+    /// Tải toàn bộ đội hình đội 1 nam Manchester United kèm thống kê mùa giải.
+    public func fetchManUtdSquad() async throws -> [SquadPlayer] {
+        guard let url = URL(string: "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/\(espnManUtdTeamID)/roster") else {
+            throw URLError(.badURL)
+        }
+        let data = try await get(url: url)
+        return try FotMobParser.parseSquadRoster(data: data)
+    }
+
+    /// Tải tin tức mới nhất về đội nam Manchester United.
+    public func fetchManUtdNews() async throws -> [ClubNewsItem] {
+        guard let url = URL(string: "https://site.web.api.espn.com/apis/site/v2/sports/soccer/eng.1/news?team=\(espnManUtdTeamID)") else {
+            throw URLError(.badURL)
+        }
+        let data = try await get(url: url)
+        return try FotMobParser.parseClubNews(data: data)
+    }
+
     // MARK: - Private Network Calls
 
     private func fetchESPNSchedule(fixturesOnly: Bool) async throws -> [FootballMatch] {
