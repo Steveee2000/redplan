@@ -37,7 +37,7 @@ public struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("RedPlan")
                                 .font(.system(size: 20, weight: .black, design: .rounded))
-                            Text("Phiên bản 1.0 • Dành riêng cho iPhone")
+                            Text("Phiên bản 1.2 • Dành riêng cho iPhone")
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                             Text("Nhà sáng tạo: WASystem")
